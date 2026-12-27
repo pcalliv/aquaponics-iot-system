@@ -1,3 +1,6 @@
+from dotenv import load_dotenv
+load_dotenv()
+
 from flask import Flask, Response, render_template_string
 from flask_httpauth import HTTPBasicAuth
 import threading
@@ -8,18 +11,13 @@ from datetime import datetime
 from RPLCD.i2c import CharLCD
 from gpiozero import Buzzer
 import time
-# Import Adafruit Blinka
-import board
-import digitalio
 # Import Adafruit IO REST client.
-from Adafruit_IO import Client, Feed, RequestError
+from Adafruit_IO import Client
 from picamera2 import Picamera2
 import numpy as np
 import tensorflow.lite as tflite
 from PIL import Image
-import cv2
 import socket
-
 
 # Attempt to initialize LCD
 def initialize_lcd():
@@ -61,8 +59,8 @@ def initialize_camera():
 picam2 = initialize_camera()
 
 # Load TFLite model (path set via env var, see .env.example)
-MODEL_PATH = os.environ.get("MODEL_PATH", "./model/model_unquant.tflite")
-LABELS_PATH = os.environ.get("LABELS_PATH", "./model/labels.txt")
+MODEL_PATH = os.environ.get("MODEL_PATH", "../model/model_unquant.tflite")
+LABELS_PATH = os.environ.get("LABELS_PATH", "../model/labels.txt")
 
 interpreter = tflite.Interpreter(model_path=MODEL_PATH)
 interpreter.allocate_tensors()

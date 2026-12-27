@@ -5,7 +5,7 @@
 
 //For SIM module
 #include <AltSoftSerial.h>
-AltSoftSerial sim; //Pins 8, 9
+AltSoftSerial sim; //Pins D46 (TX), D48 (RX)
 int _timeout;
 String _buffer;
 String number = "your_number"; //Change with your number
@@ -111,12 +111,9 @@ void setup() {
   Serial.begin(9600);
   _buffer.reserve(50);
   sim.begin(9600);
-  URTCLIB_WIRE.begin();
 }
 
 void loop() {
-  rtc.refresh();
-
   //Read prediction/internet status messages sent over Serial from the Raspberry Pi
   if (Serial.available() > 0) {
     String receivedString = Serial.readStringUntil('\n'); //Read the received string
