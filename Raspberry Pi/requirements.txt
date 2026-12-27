@@ -1,0 +1,32 @@
+# Raspberry Pi dependencies for raspberry-pi/main.py
+# Install with: pip install -r requirements.txt
+#
+# picamera2 is easiest to install through apt on Raspberry Pi OS:
+#   sudo apt install -y python3-picamera2
+# If you use a virtual environment, create it with --system-site-packages
+# so it can see picamera2 and the GPIO libraries that ship with the OS.
+
+python-dotenv
+
+# Web stream
+Flask
+Flask-HTTPAuth
+
+# Arduino link (USB serial)
+pyserial
+
+# LCD and buzzer
+RPLCD
+smbus2
+gpiozero
+
+# Adafruit IO dashboard
+Adafruit-IO
+
+# Plant health model
+# main.py uses "import tensorflow.lite as tflite", so the full package is needed.
+# To use the smaller tflite-runtime package instead, install it and change the import to:
+#   import tflite_runtime.interpreter as tflite
+tensorflow
+numpy
+Pillow
